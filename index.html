@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manoj &amp; Lasysa — Engagement Invitation</title>
+  <meta name="description" content="You are cordially invited to the engagement party of Manoj &amp; Lasysa on Sunday, 11th April 2027 from 11 AM at AREMBI HOUSE, Kowkrady Village, Kokkada Post, Kadaba TQ, Dakshina Kannada - 574198." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: hsl(34, 42%, 95%);
+      --cream-card: hsl(36, 48%, 97%);
+      --gold-light: hsl(39, 54%, 58%);
+      --gold-mid: hsl(38, 49%, 44%);
+      --gold-deep: hsl(36, 56%, 32%);
+      --gold-hairline: hsla(38, 44%, 52%, 0.42);
+      --slate-blue: hsl(211, 34%, 44%);
+      --slate-blue-deep: hsl(212, 38%, 35%);
+      --ink: hsl(33, 28%, 27%);
+      --ink-muted: hsl(33, 20%, 44%);
+      --shadow-card: 0 28px 68px rgba(78, 60, 38, 0.22), 0 8px 22px rgba(78, 60, 38, 0.10);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(ellipse at 20% 10%, hsla(211, 40%, 88%, 0.55), transparent 55%),
+        radial-gradient(ellipse at 85% 90%, hsla(38, 52%, 86%, 0.55), transparent 55%),
+        linear-gradient(160deg, #f3ede6 0%, #eae1d6 50%, #efe7dd 100%);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 40px;
+      gap: 18px;
+    }
+
+    .invite-stage {
+      position: relative;
+      width: min(100%, 430px);
+      aspect-ratio: 9 / 16;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--cream-card);
+      box-shadow: var(--shadow-card);
+      border: 1px solid hsla(38, 46%, 62%, 0.45);
+      isolation: isolate;
+    }
+
+    .card-scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      transform: scale(1.022);
+      transition: transform 2.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .invite-stage.is-open .card-scene {
+      transform: scale(1);
+    }
+
+    /* Animated twirl background video + fallback poster */
+    .card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    #twirl-video {
+      z-index: 2;
+      opacity: 1;
+    }
+
+    #sparkle-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 1.1s ease 0.5s;
+    }
+
+    .invite-stage.is-open #sparkle-canvas {
+      opacity: 1;
+    }
+
+    /* Crisp selectable typography floating over the clean ivory right side */
+    .card-copy {
+      position: absolute;
+      top: 13.6%;
+      left: 52.0%;
+      width: 41.5%;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1.0s ease 0.55s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+    }
+
+    .invite-stage.is-open .card-copy {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(6.6px, 1.85vw, 8.2px);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      line-height: 1.65;
+      color: var(--ink);
+      text-transform: uppercase;
+      margin-bottom: 5%;
+    }
+
+    .couple-names {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.92;
+      margin-bottom: 3%;
+      font-weight: 600;
+    }
+
+    .name-manoj {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 10.6vw, 48px);
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      color: var(--gold-mid);
+      text-shadow: 0 1px 0 rgba(255, 250, 240, 0.7), 0 3px 8px rgba(130, 92, 34, 0.14);
+    }
+
+    .name-amp {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(16px, 5vw, 23px);
+      font-weight: 500;
+      color: var(--gold-mid);
+      margin: 2px 0 -4px;
+    }
+
+    .name-lasysa {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(36px, 11.8vw, 52px);
+      font-weight: 400;
+      color: var(--slate-blue);
+      line-height: 1.04;
+      padding-top: 2px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 8px rgba(64, 96, 134, 0.14);
+    }
+
+    .floral-divider {
+      width: 82%;
+      height: auto;
+      margin: 2% 0 4%;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .detail-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 4.5%;
+    }
+
+    .detail-icon {
+      width: clamp(15px, 4.3vw, 19px);
+      height: clamp(15px, 4.3vw, 19px);
+      color: var(--gold-mid);
+      margin-bottom: 3px;
+      flex-shrink: 0;
+    }
+
+    .detail-label {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(8.2px, 2.55vw, 11.2px);
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--gold-deep);
+      line-height: 1.35;
+    }
+
+    .detail-date {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(9.5px, 2.95vw, 13.2px);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--slate-blue-deep);
+      margin-top: 1px;
+    }
+
+    .detail-time {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(8.5px, 2.6vw, 11.5px);
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      color: var(--gold-deep);
+      margin-top: 1px;
+    }
+
+    .venue-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      padding: 6px 8px 8px;
+      border-radius: 10px;
+      transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .venue-link:hover,
+    .venue-link:focus-visible {
+      background-color: hsla(38, 48%, 92%, 0.72);
+      box-shadow: inset 0 0 0 1px hsla(38, 46%, 54%, 0.36);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .venue-at {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(7.2px, 2.1vw, 9.2px);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--ink-muted);
+    }
+
+    .venue-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(9.2px, 2.85vw, 12.6px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold-mid);
+      margin: 1px 0 3px;
+    }
+
+    .venue-addr {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(8.6px, 2.55vw, 11.4px);
+      font-weight: 600;
+      line-height: 1.24;
+      color: var(--ink);
+    }
+
+    .venue-pin {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(6.8px, 1.9vw, 8.3px);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--gold-deep);
+      margin-top: 3px;
+    }
+
+    .venue-map-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(6px, 1.55vw, 7px);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--slate-blue);
+      border-bottom: 1px dotted hsla(211, 34%, 44%, 0.45);
+      padding-bottom: 1px;
+    }
+
+    .mini-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 68%;
+      margin-top: 5px;
+      opacity: 0.85;
+    }
+
+    .mini-ornament::before,
+    .mini-ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-mid));
+    }
+
+    .mini-ornament::after {
+      background: linear-gradient(90deg, var(--gold-mid), transparent);
+    }
+
+    .mini-diamond {
+      width: 6px;
+      height: 6px;
+      border: 1px solid var(--gold-mid);
+      transform: rotate(45deg);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .mini-diamond::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      background: var(--gold-mid);
+    }
+
+    /* Double-door gate overlay */
+    .doors-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .invite-stage.is-open .doors-layer {
+      pointer-events: none;
+    }
+
+    .door-panel {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      transition: transform 1.65s cubic-bezier(0.65, 0, 0.35, 1);
+      will-change: transform;
+      box-shadow: 0 0 34px rgba(72, 54, 34, 0.24);
+    }
+
+    .door-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .invite-stage.is-open .door-left {
+      transform: translateX(-103%);
+    }
+
+    .invite-stage.is-open .door-right {
+      transform: translateX(103%);
+    }
+
+    .seal-trigger {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 41%;
+      aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: sealBreath 2.8s ease-in-out infinite;
+    }
+
+    .seal-trigger:hover {
+      filter: drop-shadow(0 16px 26px rgba(96, 72, 42, 0.34));
+    }
+
+    .seal-trigger:focus-visible {
+      outline: 2px solid var(--gold-mid);
+      outline-offset: 6px;
+      border-radius: 50%;
+    }
+
+    .seal-trigger img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 20px rgba(96, 74, 46, 0.30));
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @keyframes sealBreath {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.032); }
+    }
+
+    .invite-stage.is-open .seal-trigger {
+      animation: none;
+      opacity: 0;
+      transform: translate(-50%, -56%) scale(1.18);
+      pointer-events: none;
+    }
+
+    .tap-cue {
+      position: absolute;
+      top: calc(50% + 23.5%);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      pointer-events: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      background: hsla(36, 52%, 97%, 0.90);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-hairline);
+      box-shadow: 0 4px 14px rgba(102, 78, 46, 0.12);
+      white-space: nowrap;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .invite-stage.is-open .tap-cue {
+      opacity: 0;
+      transform: translate(-50%, 8px);
+    }
+
+    .seal-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 34%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 2px solid hsla(39, 64%, 64%, 0.8);
+      transform: translate(-50%, -50%) scale(0.8);
+      opacity: 0;
+      z-index: 11;
+      pointer-events: none;
+    }
+
+    .invite-stage.is-open .seal-ring {
+      animation: ringExpand 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes ringExpand {
+      0% { opacity: 0.85; transform: translate(-50%, -50%) scale(0.95); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.05); }
+    }
+
+    /* Action panel beneath card */
+    .action-panel {
+      width: min(100%, 430px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      text-align: center;
+    }
+
+    .countdown-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 20px;
+      background: hsla(36, 48%, 97%, 0.86);
+      border: 1px solid var(--gold-hairline);
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(96, 74, 46, 0.08);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .countdown-strip strong {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-blue-deep);
+      margin-right: 3px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.2px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--gold-hairline);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(78, 60, 38, 0.14);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, hsl(211, 36%, 46%), hsl(212, 40%, 34%));
+      color: #fffdf9;
+      border-color: hsla(211, 40%, 30%, 0.4);
+      flex: 1 1 200px;
+    }
+
+    .btn-secondary {
+      background: var(--cream-card);
+      color: var(--gold-deep);
+      flex: 1 1 130px;
+    }
+
+    .btn-subtle {
+      background: transparent;
+      color: var(--ink-muted);
+      border-color: hsla(38, 36%, 56%, 0.35);
+      padding: 8px 13px;
+      font-size: 10.2px;
+    }
+
+    .btn-subtle:hover {
+      color: var(--ink);
+      background: hsla(36, 48%, 97%, 0.72);
+    }
+
+    .media-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 2px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.2px;
+      letter-spacing: 0.05em;
+    }
+
+    .media-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: 1px solid hsla(38, 36%, 56%, 0.35);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .media-links a:hover {
+      color: var(--slate-blue-deep);
+      border-color: var(--slate-blue);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: hsl(212, 34%, 28%);
+      color: #fffdf9;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 26px rgba(32, 42, 56, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 50;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Engagement Song (MP3) — plays automatically when the guest taps the M S seal -->
+  <audio id="bg-song" src="assets/engagement_song.mp3" preload="auto" loop></audio>
+
+  <main class="page-shell">
+    <section id="invite-stage" class="invite-stage" aria-label="Animated engagement invitation for Manoj and Lasysa">
+      <div class="card-scene">
+        <!-- Fallback static pose image -->
+        <img src="assets/couple_scene.jpg" alt="Manoj and Lasysa inside the floral archway" class="card-bg" />
+
+        <!-- Live Manoj-twirling-Lasysa background video -->
+        <video
+          id="twirl-video"
+          class="card-bg"
+          poster="assets/couple_scene.jpg"
+          muted
+          loop
+          autoplay
+          playsinline
+          webkit-playsinline
+          disablepictureinpicture
+          disableremoteplayback
+          preload="auto"
+        >
+          <source src="assets/twirl_loop.mp4" type="video/mp4" />
+          <source src="assets/twirl_bg_video.mp4" type="video/mp4" />
+        </video>
+
+        <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+        <!-- Crisp selectable invitation copy -->
+        <div class="card-copy">
+          <p class="eyebrow">You are invited to<br />the engagement party of</p>
+
+          <h1 class="couple-names">
+            <span class="name-manoj">Manoj</span>
+            <span class="name-amp">&amp;</span>
+            <span class="name-lasysa">Lasysa</span>
+          </h1>
+
+          <img src="assets/floral_divider.png" alt="" class="floral-divider" aria-hidden="true" />
+
+          <div class="detail-block">
+            <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2.5"></rect>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <line x1="8" y1="2.5" x2="8" y2="6.5"></line>
+              <line x1="16" y1="2.5" x2="16" y2="6.5"></line>
+              <circle cx="8" cy="14" r="0.8" fill="currentColor"></circle>
+              <circle cx="12" cy="14" r="0.8" fill="currentColor"></circle>
+              <circle cx="16" cy="14" r="0.8" fill="currentColor"></circle>
+              <circle cx="8" cy="17.5" r="0.8" fill="currentColor"></circle>
+              <circle cx="12" cy="17.5" r="0.8" fill="currentColor"></circle>
+              <circle cx="16" cy="17.5" r="0.8" fill="currentColor"></circle>
+            </svg>
+            <span class="detail-label">Sunday</span>
+            <span class="detail-date">11th April 2027</span>
+          </div>
+
+          <div class="detail-block">
+            <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 6.5 12 12 9.2 9.2"></polyline>
+            </svg>
+            <span class="detail-time">FROM 11 AM</span>
+          </div>
+
+          <!-- Venue block directly wired to Google Maps -->
+          <a
+            id="venue-map-link"
+            class="venue-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=Arembi+House+Kowkradi+Kokkada+Kadaba+Karnataka"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open AREMBI HOUSE, Kowkrady Village, Kokkada Post in Google Maps"
+          >
+            <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21.5s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0c0 5-6.5 11.2-6.5 11.2z"></path>
+              <circle cx="12" cy="10.2" r="2.4"></circle>
+            </svg>
+            <span class="venue-at">AT</span>
+            <span class="venue-name">AREMBI HOUSE</span>
+            <span class="venue-addr">Kowkrady Village, Kokkada Post,<br />Kadaba TQ, Dakshina Kannada</span>
+            <span class="venue-pin">KARNATAKA · 574198</span>
+            <span class="venue-map-hint">Tap for directions</span>
+          </a>
+
+          <div class="mini-ornament" aria-hidden="true"><span class="mini-diamond"></span></div>
+        </div>
+      </div>
+
+      <!-- Opening Floral Double-Door Gates -->
+      <div class="doors-layer" aria-hidden="true">
+        <div class="door-panel door-left">
+          <img src="assets/door_left.jpg" alt="" />
+        </div>
+        <div class="door-panel door-right">
+          <img src="assets/door_right.jpg" alt="" />
+        </div>
+      </div>
+
+      <div class="seal-ring" aria-hidden="true"></div>
+
+      <!-- Embossed M S Wax Seal Button -->
+      <button
+        id="open-seal-btn"
+        class="seal-trigger"
+        type="button"
+        aria-label="Tap the M S wax seal to open the invitation and play the song"
+      >
+        <img src="assets/wax_seal_ms.png" alt="M S embossed antique-gold monogram wax seal" />
+      </button>
+
+      <div id="tap-cue" class="tap-cue">Tap seal to open</div>
+    </section>
+
+    <section class="action-panel" aria-label="Invitation actions">
+      <div id="countdown-strip" class="countdown-strip" aria-live="polite">
+        <span><strong id="cd-days">—</strong>d</span>
+        <span><strong id="cd-hours">—</strong>h</span>
+        <span><strong id="cd-mins">—</strong>m</span>
+        <span>until the celebration</span>
+      </div>
+
+      <div class="btn-row">
+        <a
+          id="google-maps-btn"
+          class="btn btn-primary"
+          href="https://www.google.com/maps/search/?api=1&amp;query=Arembi+House+Kowkradi+Kokkada+Kadaba+Karnataka"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21.5s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0c0 5-6.5 11.2-6.5 11.2z"></path>
+            <circle cx="12" cy="10.2" r="2.4"></circle>
+          </svg>
+          Google Maps
+        </a>
+
+        <a
+          id="calendar-btn"
+          class="btn btn-secondary"
+          href="manoj_lasysa_engagement.ics"
+          download="manoj_lasysa_engagement.ics"
+        >
+          Save Date
+        </a>
+      </div>
+
+      <div class="btn-row">
+        <button id="music-btn" class="btn btn-subtle" type="button">Play Song</button>
+        <button id="replay-btn" class="btn btn-subtle" type="button">Replay Twirl</button>
+        <button id="copy-addr-btn" class="btn btn-subtle" type="button">Copy Address</button>
+      </div>
+
+      <div class="media-links">
+        <a href="assets/invitation_video.mp4" download="Manoj_Lasysa_Engagement_Twirl.mp4">Video (MP4)</a>
+        <a href="assets/engagement_song.mp3" download="Manoj_Lasysa_Engagement_Song.mp3">Song (MP3)</a>
+        <a href="assets/invitation_card.jpg" download="Manoj_Lasysa_Engagement_Card.png">Card (PNG)</a>
+        <a href="assets/invitation_card.jpg" download="Manoj_Lasysa_Engagement_Card.jpg">Print (JPG)</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('invite-stage');
+      const openBtn = document.getElementById('open-seal-btn');
+      const replayBtn = document.getElementById('replay-btn');
+      const musicBtn = document.getElementById('music-btn');
+      const copyBtn = document.getElementById('copy-addr-btn');
+      const toast = document.getElementById('toast');
+      const twirlVideo = document.getElementById('twirl-video');
+      const song = document.getElementById('bg-song');
+      const canvas = document.getElementById('sparkle-canvas');
+      const ctx = canvas.getContext('2d');
+
+      const FULL_ADDRESS =
+        'AREMBI HOUSE, Kowkrady Village, Kokkada Post, Kadaba TQ, Dakshina Kannada - 574198, Karnataka';
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2400);
+      }
+
+      function updateMusicButton() {
+        musicBtn.textContent = song.paused ? 'Play Song' : 'Pause Song';
+      }
+
+      async function playSongSafe(restart = false) {
+        try {
+          if (restart) song.currentTime = 0;
+          await song.play();
+        } catch (err) {
+          // Autoplay may be blocked before user gesture
+        }
+        updateMusicButton();
+      }
+
+      // Keep the couple video always moving (loops forever, never freezes)
+      twirlVideo.muted = true;
+      twirlVideo.loop = true;
+      twirlVideo.setAttribute('playsinline', '');
+
+      function startTwirl() {
+        const p = twirlVideo.play();
+        if (p && p.catch) {
+          p.catch(() => {
+            // Browser blocked autoplay (e.g. Low Power Mode) -> retry on first touch
+            const retry = () => twirlVideo.play().catch(() => {});
+            ['touchstart', 'click', 'pointerdown'].forEach((ev) =>
+              document.addEventListener(ev, retry, { once: true, passive: true })
+            );
+          });
+        }
+      }
+
+      function triggerTwirl() {
+        try { twirlVideo.currentTime = 0; } catch (err) {}
+        startTwirl();
+      }
+
+      // Safety nets: restart if the video ever stops or the tab comes back
+      twirlVideo.addEventListener('ended', () => { twirlVideo.currentTime = 0; startTwirl(); });
+      twirlVideo.addEventListener('pause', () => {
+        if (!document.hidden && stage.classList.contains('is-open')) startTwirl();
+      });
+      twirlVideo.addEventListener('stalled', startTwirl);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) startTwirl(); });
+      window.addEventListener('pageshow', startTwirl);
+      twirlVideo.addEventListener('loadeddata', startTwirl);
+      startTwirl();
+
+      openBtn.addEventListener('click', () => {
+        stage.classList.add('is-open');
+        playSongSafe(true);
+        triggerTwirl();
+      });
+
+      replayBtn.addEventListener('click', () => {
+        stage.classList.remove('is-open');
+        const ring = stage.querySelector('.seal-ring');
+        ring.style.animation = 'none';
+        void ring.offsetWidth;
+        ring.style.animation = '';
+        setTimeout(() => {
+          stage.classList.add('is-open');
+          playSongSafe(true);
+          triggerTwirl();
+        }, 1850);
+      });
+
+      musicBtn.addEventListener('click', async () => {
+        if (song.paused) {
+          await playSongSafe(false);
+        } else {
+          song.pause();
+          updateMusicButton();
+        }
+      });
+
+      song.addEventListener('play', updateMusicButton);
+      song.addEventListener('pause', updateMusicButton);
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(FULL_ADDRESS);
+          showToast('Venue address copied to clipboard');
+        } catch (err) {
+          const ta = document.createElement('textarea');
+          ta.value = FULL_ADDRESS;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Venue address copied to clipboard');
+        }
+      });
+
+      const targetMs = new Date('2027-04-11T11:00:00+05:30').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMins = document.getElementById('cd-mins');
+
+      function updateCountdown() {
+        const diff = Math.max(0, targetMs - Date.now());
+        if (diff === 0) {
+          document.getElementById('countdown-strip').textContent = 'Celebrating today — Sunday, 11th April 2027';
+          return;
+        }
+        cdDays.textContent = Math.floor(diff / 86400000);
+        cdHours.textContent = Math.floor((diff % 86400000) / 3600000);
+        cdMins.textContent = Math.floor((diff % 3600000) / 60000);
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 30000);
+
+      // Gentle ambient golden & dusty-blue dust motes
+      const motes = [];
+      function resizeCanvas() {
+        canvas.width = canvas.clientWidth * (window.devicePixelRatio || 1);
+        canvas.height = canvas.clientHeight * (window.devicePixelRatio || 1);
+        ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      for (let i = 0; i < 24; i++) {
+        motes.push({
+          x: Math.random(),
+          y: Math.random(),
+          r: 1.2 + Math.random() * 2.2,
+          vy: 0.00018 + Math.random() * 0.00028,
+          phase: Math.random() * Math.PI * 2,
+          freq: 0.8 + Math.random() * 1.4,
+          color: Math.random() < 0.72 ? '212, 174, 96' : '116, 152, 190',
+        });
+      }
+
+      const t0 = performance.now();
+      function animateMotes(now) {
+        const dt = (now - t0) / 1000;
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        for (const m of motes) {
+          m.y = (m.y - m.vy + 1) % 1;
+          const mx = (m.x + Math.sin(dt * m.freq + m.phase) * 0.014) * w;
+          const my = m.y * h;
+          const alpha = 0.22 + 0.36 * (0.5 + 0.5 * Math.sin(dt * m.freq * 1.8 + m.phase));
+          const grad = ctx.createRadialGradient(mx, my, 0, mx, my, m.r * 3.2);
+          grad.addColorStop(0, `rgba(${m.color}, ${alpha})`);
+          grad.addColorStop(1, `rgba(${m.color}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(mx, my, m.r * 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(animateMotes);
+      }
+      requestAnimationFrame(animateMotes);
+    })();
+  </script>
+</body>
+</html>
