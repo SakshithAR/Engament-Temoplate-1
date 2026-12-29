@@ -1,11 +1,11 @@
 =============================================================
-  MANOJ & LASYSA — ENGAGEMENT INVITATION (REAL TWIRL + SONG)
+  MANOJ & Shwetha — ENGAGEMENT INVITATION (REAL TWIRL + SONG)
 =============================================================
 
 Monogram Seal : M S (embossed antique-gold calligraphy inside
                 the scalloped pearl-gold floral wax seal)
 Couple Names  : Manoj (antique gold serif) &
-                Lasysa (dusty slate-blue calligraphy)
+                Shwetha (dusty slate-blue calligraphy)
 Date & Time   : Sunday, 11th April 2027 · From 11 AM (IST)
 Venue         : AREMBI HOUSE, Kowkrady Village, Kokkada Post,
                 Kadaba TQ, Dakshina Kannada, Karnataka
