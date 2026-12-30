@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Manoj & Shwetha Engagement//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:manoj-lasysa-engagement-20270411@arembi-house
+DTSTAMP:20261228T073000Z
+DTSTART;TZID=Asia/Kolkata:20270411T110000
+DTEND;TZID=Asia/Kolkata:20270411T150000
+SUMMARY:Manoj & Shwetha — Engagement Ceremony
+LOCATION:AREMBI HOUSE, Kowkrady Village, Kokkada Post, Kadaba TQ, Dakshina Kannada - 574198, Karnataka
+DESCRIPTION:You are cordially invited to the engagement party of Manoj & Shwetha.\n\nVenue: AREMBI HOUSE, Kowkrady Village, Kokkada Post, Kadaba TQ, Dakshina Kannada - 574198\nGoogle Maps: https://www.google.com/maps/search/?api=1&query=AREMBI+HOUSE,+Kowkrady+Village,+Kokkada+Post,+Kadaba,+Dakshina+Kannada,+Karnataka+574198
+URL:https://www.google.com/maps/search/?api=1&query=AREMBI+HOUSE,+Kowkrady+Village,+Kokkada+Post,+Kadaba,+Dakshina+Kannada,+Karnataka+574198
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
